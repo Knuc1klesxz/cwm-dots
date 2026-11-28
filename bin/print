@@ -1,0 +1,21 @@
+#!/bin/sh
+# print: tela cheia, área ou janela. Salva em arquivo e copia pro clipboard.
+
+DIR="$(xdg-user-dir PICTURES 2>/dev/null)"
+[ -z "$DIR" ] && DIR="$HOME"
+mkdir -p "$DIR"
+FILE="$DIR/print_$(date +%Y-%m-%d_%H-%M-%S).png"
+
+case "$1" in
+ area)
+    GEOM=$(slop -b 3 -c 1,1,1,0.9 -l -f "%g") || exit 0
+    sleep 0.2
+    maim -g "$GEOM" "$FILE"
+    ;;
+  janela) maim -i "$(xdotool getactivewindow)" "$FILE" ;;  # janela ativa
+  *)      maim "$FILE" ;;             # tela inteira
+esac || exit 1
+
+[ -s "$FILE" ] || exit 0              # cancelou a seleção: sai sem fazer nada
+xclip -selection clipboard -t image/png < "$FILE"
+command -v notify-send >/dev/null && notify-send "Print salvo" "$FILE"

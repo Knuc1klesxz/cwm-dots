@@ -1,0 +1,33 @@
+#!/bin/sh
+# appmenu: lista apps (.desktop, inclusive flatpak) no dmenu
+
+DIRS="/usr/share/applications
+$HOME/.local/share/applications
+/var/lib/flatpak/exports/share/applications
+$HOME/.local/share/flatpak/exports/share/applications"
+
+LIST=$(
+  for d in $DIRS; do
+    [ -d "$d" ] && find "$d" -name '*.desktop'
+  done | xargs awk -F= '
+    function flush() {
+      if (name != "" && exec != "" && !skip) print name "\t" exec
+      name=""; exec=""; skip=0; ent=0
+    }
+    FNR==1 { flush() }
+    /^\[Desktop Entry\]/ { ent=1; next }
+    /^\[/ { ent=0 }
+    ent && /^Name=/ && name=="" { name=substr($0,6) }
+    ent && /^Exec=/ && exec=="" { exec=substr($0,6) }
+    ent && /^(NoDisplay|Hidden)=true/ { skip=1 }
+    END { flush() }
+  ' | sort -u
+)
+
+CHOSEN=$(printf '%s\n' "$LIST" | cut -f1 | dmenu -i -p "Apps:" -nb "#282828" -nf "#ebdbb2" -sb "#ebdbb2" -sf "#282828" "$@")
+[ -z "$CHOSEN" ] && exit 0
+
+CMD=$(printf '%s\n' "$LIST" | awk -F'\t' -v n="$CHOSEN" '$1==n {print $2; exit}' \
+  | sed -e 's/ @@[a-zA-Z]*//g' -e 's/ %[a-zA-Z]//g')
+
+exec sh -c "$CMD"
