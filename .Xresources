@@ -1,20 +1,7 @@
-XClock*background:        #282828
-XClock*foreground:        #fbf1c7
-XClock*hands:             #fbf1c7
-XClock*highlight:         #fbf1c7
-XClock*render:            false
-XClock*borderColor:       #504945
-XClock*analog:            true
-XClock*update:            1
-XClock*chime:             false
-XClock*padding:           10
-XClock*face:              Monospace-12
-
 ! fonte
 XTerm*faceName: LiterationMono Nerd Font Mono
 XTerm*faceSize: 9
 
-! UTF-8 e Alt como Meta
 XTerm*locale: true
 XTerm*metaSendsEscape: true
 
