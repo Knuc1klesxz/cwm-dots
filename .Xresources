@@ -1,0 +1,73 @@
+XClock*background:        #282828
+XClock*foreground:        #fbf1c7
+XClock*hands:             #fbf1c7
+XClock*highlight:         #fbf1c7
+XClock*render:            false
+XClock*borderColor:       #504945
+XClock*analog:            true
+XClock*update:            1
+XClock*chime:             false
+XClock*padding:           10
+XClock*face:              Monospace-12
+
+! fonte
+XTerm*faceName: LiterationMono Nerd Font Mono
+XTerm*faceSize: 9
+
+! UTF-8 e Alt como Meta
+XTerm*locale: true
+XTerm*metaSendsEscape: true
+
+! histórico e rolagem
+XTerm*saveLines: 10000
+XTerm*scrollBar: false
+XTerm*scrollTtyOutput: false
+XTerm*scrollKey: true
+
+! gruvbox dark
+XTerm*background:  #282828
+XTerm*foreground:  #ebdbb2
+XTerm*cursorColor: #ebdbb2
+
+! seleção
+XTerm*highlightColor:     #ebdbb2
+XTerm*highlightTextColor: #282828
+XTerm*highlightColorMode: true
+XTerm*highlightReverse:   false
+
+! normais
+XTerm*color0:  #282828
+XTerm*color1:  #cc241d
+XTerm*color2:  #98971a
+XTerm*color3:  #d79921
+XTerm*color4:  #458588
+XTerm*color5:  #b16286
+XTerm*color6:  #689d6a
+XTerm*color7:  #a89984
+
+! claras
+XTerm*color8:  #928374
+XTerm*color9:  #fb4934
+XTerm*color10: #b8bb26
+XTerm*color11: #fabd3f
+XTerm*color12: #83a598
+XTerm*color13: #d3869b
+XTerm*color14: #8ec07c
+XTerm*color15: #ebdbb2
+
+! sixel
+XTerm*decTerminalID: vt340
+XTerm*numColorRegisters: 256
+
+XTerm*termName: xterm-256color
+
+! seleção vai para o clipboard
+XTerm*selectToClipboard: true
+
+! copiar, colar e zoom
+XTerm*VT100.translations: #override \n\
+    Ctrl Shift <Key>C: copy-selection(CLIPBOARD) \n\
+    Ctrl Shift <Key>V: insert-selection(CLIPBOARD) \n\
+    Ctrl <Key>minus: smaller-vt-font() \n\
+    Ctrl <Key>plus: larger-vt-font() \n\
+    Ctrl <Key>0: set-vt-font(d)
